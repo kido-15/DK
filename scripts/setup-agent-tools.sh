@@ -3,7 +3,7 @@
 #
 #   Claude Code : harness (revfactory/harness), oh-my-claudecode (Yeachan-Heo/oh-my-claudecode)
 #   Codex       : Codex CLI, oh-my-codex (omx), codex-harness (revfactory/codex-harness)
-#   단독 CLI    : gajae-code (gjc)
+#   단독 CLI    : gajae-code (gjc), Aside CLI (aside)
 #
 # 사용법: bash scripts/setup-agent-tools.sh
 # 요구사항: node/npm 20+, bun 1.4+, git (claude/codex CLI는 없으면 해당 단계만 건너뜀)
@@ -55,6 +55,13 @@ if command -v bun >/dev/null 2>&1; then
   step bun install -g gajae-code
 else
   log "bun 없음 → gajae-code는 공식 설치기 사용 권장: https://github.com/Yeachan-Heo/gajae-code#quick-start"
+fi
+
+# ---------- Aside CLI (aside) ----------
+# 공식 설치기: https://docs.aside.com/help/developers.md (macOS/Linux, ~/.local/bin/aside)
+if ! command -v aside >/dev/null 2>&1; then
+  log "Aside CLI 설치"
+  step bash -c 'curl -fsSL https://releases.aside.com/install.sh | bash'
 fi
 
 log "완료"
